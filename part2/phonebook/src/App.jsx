@@ -14,9 +14,12 @@ const App = () => {
     const personObject = {
       name: newName,
     }
-
-    setPersons(persons.concat(personObject))
-    setNewName("")
+    if (persons.includes(personObject)) {
+      setPersons(persons.concat(personObject))
+      setNewName("")
+    } else {
+      alert(`${newName} is already added to phonebook`)
+    }
   }
 
   return (
@@ -24,7 +27,6 @@ const App = () => {
       <h2>Phonebook</h2>
       <form onSubmit={addNumber}>
         <div>
-          <div>debug: {newName}</div>
           name: <input value={newName} onChange={handleNewName} />
         </div>
         <div>
