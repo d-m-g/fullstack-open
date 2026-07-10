@@ -26,7 +26,9 @@ const App = () => {
       name: newName,
       number: newNumber,
     }
-    if (!persons.includes(personObject)) {
+    const nameExists = persons.some(person => person.name === newName)
+
+    if (!nameExists) {
       setPersons(persons.concat(personObject))
       setNewName("")
       setNewNumber("")
