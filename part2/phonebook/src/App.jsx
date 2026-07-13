@@ -1,5 +1,7 @@
-import { use } from "react"
 import { useState } from "react"
+import Filter from "./components/Filter"
+import People from "./components/People"
+import PersonForm from "./components/PersonForm"
 
 const App = () => {
   const [persons, setPersons] = useState([
@@ -12,19 +14,23 @@ const App = () => {
   const [newNumber, setNewNumber] = useState("")
   const [newFilter, setNewFilter] = useState("")
 
+  const personsToShow = persons.filter(person =>
+    person.name.toLowerCase().includes(newFilter.toLowerCase()),
+  )
+
   const handleNewName = event => {
     console.log(event.target.value)
     setNewName(event.target.value)
   }
 
-  const handleNewFilter = event => {
-    console.log(event.target.value)
-    setNewFilter(event.target.value)
-  }
-
   const handleNewNumber = event => {
     console.log(event.target.value)
     setNewNumber(event.target.value)
+  }
+
+  const handleNewFilter = event => {
+    console.log(event.target.value)
+    setNewFilter(event.target.value)
   }
 
   const addNumber = event => {
@@ -43,52 +49,21 @@ const App = () => {
       alert(`${newName} is already added to phonebook`)
     }
   }
-  const personsToShow = persons.filter(person =>
-    person.name.includes(newFilter),
-  )
 
   return (
     <div>
       <h2>Phonebook</h2>
-      <div>
-        Filter shown with{" "}
-        <input value={newFilter} onChange={handleNewFilter} />
-      </div>
-      <h2>Add a new</h2>
-      <form onSubmit={addNumber}>
-        <div>
-          name: <input value={newName} onChange={handleNewName} />
-        </div>
-        <div>
-          number: <input value={newNumber} onChange={handleNewNumber} />
-        </div>
-        <div>
-          <button type="submit">add</button>
-        </div>
-      </form>
-      <h2>Numbers</h2>
+      <Filter newFilter={newFilter} handleNewFilter={handleNewFilter} />
+      <h3>Add a new</h3>
+      <PersonForm
+        addNumber={addNumber}
+        newName={newName}
+        handleNewName={handleNewName}
+        newNumber={newNumber}
+        handleNewNumber={handleNewNumber}
+      />
+      <h3>Numbers</h3>
       <People persons={personsToShow} />
-    </div>
-  )
-}
-
-const People = ({ persons }) => {
-  return (
-    <div>
-      {persons.map(person => (
-        <Person key={person.name} person={person} />
-      ))}
-    </div>
-  )
-}
-
-const Person = ({ person }) => {
-  const name = person.name
-  const number = person.number
-
-  return (
-    <div>
-      {name} {number}
     </div>
   )
 }
