@@ -1,0 +1,15 @@
+{
+  "name": "bloglist-e2e",
+  "version": "1.0.0",
+  "description": "Playwright end-to-end tests for the blog list app",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:report": "playwright show-report"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  }
+}
