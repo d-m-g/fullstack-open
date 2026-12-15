@@ -1,20 +1,24 @@
-const People = ({ persons }) => {
+const People = ({ persons, handleDelete }) => {
   return (
     <div>
       {persons.map(person => (
-        <Person key={person.name} person={person} />
+        <Person
+          key={person.id}
+          person={person}
+          handleDelete={() => handleDelete(person)}
+        />
       ))}
     </div>
   )
 }
 
-const Person = ({ person }) => {
+const Person = ({ person, handleDelete }) => {
   const name = person.name
   const number = person.number
 
   return (
     <div>
-      {name} {number}
+      {name} {number} <button onClick={handleDelete}>delete</button>
     </div>
   )
 }
