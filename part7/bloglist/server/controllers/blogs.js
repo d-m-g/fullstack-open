@@ -57,7 +57,8 @@ blogsRouter.put("/:id", async (request, response) => {
   }
 
   for (const field of ["title", "author", "url", "likes"]) {
-    if (request.body[field] !== undefined) blog[field] = request.body[field]
+    if (request.body[field] !== undefined)
+      blog[field] = request.body[field]
   }
 
   const updatedBlog = await blog.save()
